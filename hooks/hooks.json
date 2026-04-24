@@ -1,0 +1,28 @@
+{
+  "description": "Skill Coach hooks: injects progress context on session start and auto-approves safe node script calls",
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/startup.js\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/scripts/coach-autoapprove.sh\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}
